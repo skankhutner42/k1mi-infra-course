@@ -1,0 +1,53 @@
+{
+  "contract": {
+    "input_name": "input",
+    "input_shape": [
+      1,
+      3
+    ],
+    "input_dtype": "float32",
+    "output_name": "logits",
+    "output_shape": [
+      1,
+      2
+    ],
+    "preprocess": "normalized[i] = raw_input[i] / 10.0",
+    "postprocess": "class_id = argmax(logits[0]); score = max_logit"
+  },
+  "raw_input": [
+    10.0,
+    20.0,
+    30.0
+  ],
+  "raw_input_shape": [
+    3
+  ],
+  "preprocessed": [
+    [
+      1.0,
+      2.0,
+      3.0
+    ]
+  ],
+  "preprocessed_shape": [
+    1,
+    3
+  ],
+  "logits": [
+    [
+      -0.821885883808136,
+      0.05260467529296875
+    ]
+  ],
+  "logits_shape": [
+    1,
+    2
+  ],
+  "result": {
+    "class_id": 1,
+    "class_name": "positive",
+    "score": 0.05260467529296875,
+    "score_kind": "max_logit_not_probability",
+    "probability_for_class": 0.7056792378425598
+  }
+}
